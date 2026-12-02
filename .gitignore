@@ -1,0 +1,23 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# Signing keys: never commit
+*.jks
+*.keystore
+keystore.properties
+
+# Large downloaded PDFs (see fuentes/LEEME.md for where to get them)
+fuentes/*.pdf
+fuentes/txt/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
