@@ -2,9 +2,12 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#a3166f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/Barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-700.woff2) format("woff2")}
 /* VOICE everyday, study tool
    IDEA an aeronautical chart: magenta airspace lines, blue control zones, white paper
    PICTURE the operational volume diagram (flight geography, contingency, ground risk buffer) drawn large
@@ -25,7 +28,7 @@ p{margin:.4em 0}
 .mut{color:var(--mut)}
 button{font:inherit;color:inherit;cursor:pointer}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--mag);border-radius:12px;overflow:hidden;margin:14px 0}
-.seg button{border:0;background:transparent;padding:12px 8px;font-weight:600;font-size:17px;min-height:48px}
+.seg button{border:0;background:transparent;padding:10px 4px;font-weight:600;font-size:15px;line-height:1.15;min-height:48px}
 .seg button[aria-pressed=true]{background:var(--mag);color:var(--bg)}
 .fig{position:relative;height:210px;margin:12px 0 4px;border-radius:14px;background:var(--blubg);overflow:hidden}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -76,11 +79,36 @@ details li{margin:6px 0}
 .face small{position:absolute;top:14px;left:0;right:0;font-size:13px;color:var(--mut);font-weight:500}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row2 .btn{margin-top:0}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav button{border:0;background:none;padding:8px 4px 10px;font-size:13px;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:58px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{border:0;background:none;padding:8px 2px 10px;font-size:12px;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:58px}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=true]{color:var(--mag);font-weight:600}
 .note{font-size:13px;color:var(--mut);margin-top:18px}
+.opt.sel{border-color:var(--mag);background:var(--magbg)}
+.btn:disabled{opacity:.4;cursor:default}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.row3 .btn{margin-top:0;font-size:16px;padding:12px 6px}
+.tag.flag{background:var(--magbg);color:var(--mag)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:14px 0}
+.cell{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-variant-numeric:tabular-nums}
+.cell.done{background:var(--blubg);border-color:var(--blu);color:var(--blu)}
+.cell.flag{border-color:var(--mag);box-shadow:inset 0 0 0 2px var(--mag)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;color:var(--mut)}
+.legend .cell{display:inline-block;width:20px;min-height:20px;height:20px;border-radius:5px;margin-left:6px}
+.trow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;font-size:15px}
+.trow .bar{grid-column:1/-1;height:6px}
+.trow b{font-variant-numeric:tabular-nums}
+.hrow{display:grid;grid-template-columns:1fr auto 56px;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-variant-numeric:tabular-nums;text-align:right}
+.hrow span:first-child{text-align:left}
+.ready{display:grid;gap:2px;margin:14px 0;padding:14px;border-radius:12px;background:var(--badbg);border-left:4px solid var(--bad)}
+.ready.ok{background:var(--okbg);border-color:var(--ok)}
+.ready b{font:700 22px "Barlow Condensed",sans-serif}
+.link{display:block;margin:12px auto 0;border:0;background:none;color:var(--mag);font-weight:600;padding:10px;min-height:44px}
+.link:disabled{opacity:.4}
+#modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgb(0 0 0/.5)}
+#modal[hidden]{display:none}
+.dlg{width:100%;max-width:420px;background:var(--bg);border-radius:16px;padding:20px;font-size:18px}
+.dlg .row2{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.fc{transition:none}}
 </style>
 
@@ -90,7 +118,9 @@ nav button[aria-current=true]{color:var(--mag);font-weight:600}
   <button data-v="theory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>Temario</button>
   <button data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 012 2v10"/></svg>Tarjetas</button>
   <button data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Simulacro</button>
+  <button data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</button>
 </nav>
+<div id="modal" hidden></div>
 
 <script src="questions.js"></script>
 <script>
@@ -98,19 +128,52 @@ nav button[aria-current=true]{color:var(--mag);font-weight:600}
 const C = window.COURSES;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S = {course:'a2', stats:{}};
-try { const j = JSON.parse(localStorage.getItem('dronestudy') || 'null'); if (j) S = Object.assign(S, j); } catch(e) {}
-const save = () => { try { localStorage.setItem('dronestudy', JSON.stringify({course:S.course, stats:S.stats})); } catch(e) {} };
+const KEY = 'dronestudy', QKEY = 'dronestudy-quiz';
+let S = {course:'a2', stats:{}, hist:{}, cards:{}};
+try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j) S = Object.assign(S, j); } catch(e) {}
+const data = () => ({course:S.course, stats:S.stats, hist:S.hist, cards:S.cards});
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data())); } catch(e) {} };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 if (!C[S.course]) S.course = 'a2';
 const pool = () => C[S.course].q.map((q, i) => ({...q, id: q.id || S.course + i}));
-let view = 'home', quiz = null, fc = null;
+let view = 'home', quiz = null, fc = null, modal = null, note = '';
 
-function go(v){ view = v; quiz = v === 'quiz' || v === 'result' ? quiz : null; render(); window.scrollTo(0,0); }
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+const inExam = () => quiz && quiz.mode === 'exam' && (view === 'quiz' || view === 'review');
+// keeps an exam in progress so it survives the app being closed or killed
+const saveQuiz = () => { try { inExam() ? localStorage.setItem(QKEY, JSON.stringify({course:S.course, quiz})) : localStorage.removeItem(QKEY); } catch(e) {} };
+const top = () => window.scrollTo(0, 0);
+
+function go(v){ view = v; if (!['quiz','result','review'].includes(v)) quiz = null; note = ''; saveQuiz(); render(); top(); }
+
+/* ---------- dialog ---------- */
+function ask(text, yes, onYes, no = 'Cancelar'){ modal = {text, yes, no, onYes}; renderModal(); }
+function renderModal(){
+  const m = $('#modal');
+  if (!modal) { m.hidden = true; m.innerHTML = ''; return; }
+  m.hidden = false;
+  m.innerHTML = `<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgt"><p id="dlgt">${esc(modal.text)}</p><div class="row2"><button class="btn sec" data-mno>${esc(modal.no)}</button><button class="btn" data-myes>${esc(modal.yes)}</button></div></div>`;
+  m.querySelector('[data-mno]').onclick = () => { modal = null; renderModal(); };
+  m.querySelector('[data-myes]').onclick = () => { const f = modal.onYes; modal = null; renderModal(); f(); };
+  m.querySelector('[data-myes]').focus();
+}
+// leaving an exam always asks first
+function guard(fn){ inExam() ? ask('¿Salir del simulacro? Perderás las respuestas de este intento.', 'Salir', fn, 'Seguir') : fn(); }
+
+// Android back button (called from the app) and Escape key
+window.appBack = () => {
+  if (modal) { modal = null; renderModal(); return 'ok'; }
+  if (view === 'review') { view = 'quiz'; render(); top(); return 'ok'; }
+  if (inExam()) { guard(() => go('home')); return 'ok'; }
+  if (view !== 'home') { go('home'); return 'ok'; }
+  return 'exit';
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') window.appBack(); });
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => guard(() => {
   if (b.dataset.v === 'exam') startQuiz('exam'); else if (b.dataset.v === 'cards') startCards(); else go(b.dataset.v);
-});
+}));
 
+/* ---------- home ---------- */
 function diagram(){
   const s = $('#diag'); if (!s) return;
   const W = s.clientWidth, H = s.clientHeight, g = H - 34, cx = W / 2;
@@ -142,14 +205,20 @@ function count(){
   p.forEach(q => { const r = S.stats[q.id]; if (r) { seen++; if (r.last) ok++; else bad++; } });
   return {total:p.length, seen, ok, bad};
 }
-
 const icon = d => `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="var(--magbg)"/><path d="${d}" fill="none" stroke="var(--mag)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const seg = () => `<div class="seg" role="group" style="grid-template-columns:repeat(${Object.keys(C).length},minmax(0,1fr))">${Object.keys(C).map(k => `<button data-c="${k}" aria-pressed="${k===S.course}">${esc(C[k].name)}</button>`).join('')}</div>`;
+const hist = () => S.hist[S.course] || (S.hist[S.course] = []);
+function readiness(){
+  const h = hist(), run = h.slice(-3), ready = run.length === 3 && run.every(x => x.pass);
+  let streak = 0; for (let i = h.length - 1; i >= 0 && h[i].pass && streak < 3; i--) streak++;
+  return {ready, streak};
+}
 
 function home(){
-  const c = C[S.course], n = count();
+  const c = C[S.course], n = count(), r = readiness();
   return `<h1>Piloto de drones</h1>
-  <p class="mut">Certificado A2 y escenarios estándar STS-01 / STS-02</p>
-  <div class="seg" role="group">${Object.keys(C).map(k => `<button data-c="${k}" aria-pressed="${k===S.course}">${esc(C[k].name)}</button>`).join('')}</div>
+  <p class="mut">Certificados A1/A3, A2 y escenarios estándar STS-01 / STS-02</p>
+  ${seg()}
   <div class="fig"><svg id="diag" aria-label="Volumen operacional: geografía de vuelo, contingencia y zona de amortiguación"></svg></div>
   <div class="stats">
     <div class="stat"><b>${n.seen}/${n.total}</b><span>Vistas</span></div>
@@ -158,123 +227,240 @@ function home(){
   </div>
   <div class="bar" style="margin-bottom:16px"><div style="width:${n.total ? n.ok/n.total*100 : 0}%"></div></div>
   <div class="modes">
-    <button class="mode" data-m="practice">${icon('M13 22l6 6 12-13')}<span><b>Practicar</b><small>Preguntas al azar con explicación</small></span><i>›</i></button>
-    <button class="mode" data-m="topic">${icon('M12 14h20M12 22h20M12 30h14')}<span><b>Por tema</b><small>${c.topics.length} temas del programa</small></span><i>›</i></button>
+    <button class="mode" data-m="practice">${icon('M13 22l6 6 12-13')}<span><b>Practicar</b><small>20 preguntas: primero las falladas y las que no has visto</small></span><i>›</i></button>
+    <button class="mode" data-m="topic">${icon('M12 14h20M12 22h20M12 30h14')}<span><b>Por materia</b><small>${c.topics.length} materias del programa</small></span><i>›</i></button>
     <button class="mode" data-m="wrong" ${n.bad ? '' : 'disabled style="opacity:.5"'}>${icon('M15 15l14 14M29 15L15 29')}<span><b>Repasar falladas</b><small>${n.bad} pendientes</small></span><i>›</i></button>
-    <button class="mode" data-m="exam">${icon('M22 12v10l6 4M22 34a12 12 0 110-24 12 12 0 010 24z')}<span><b>Simulacro de examen</b><small>${c.exam} preguntas en ${c.exam} min, aprobado con ${c.pass}%, como el examen de AESA</small></span><i>›</i></button>
+    <button class="mode" data-m="exam">${icon('M22 12v10l6 4M22 34a12 12 0 110-24 12 12 0 010 24z')}<span><b>Simulacro de examen</b><small>${c.exam} preguntas en ${c.exam} min, aprobado con ${c.pass}%${r.ready ? ' · <span class="pass">listo para el examen</span>' : r.streak ? ` · ${r.streak} de 3 aprobados seguidos` : ''}</small></span><i>›</i></button>
   </div>
-  <p class="note">Basado en los Reglamentos (UE) 2019/947 y 2019/945, el temario A2 de AESA y la guía AESA FOR-UAS-P01-GU12 (STS). Las preguntas no son oficiales; confirma los requisitos vigentes en seguridadaerea.gob.es.</p>`;
+  <p class="note">Basado en los Reglamentos (UE) 2019/947 y 2019/945 y en los temarios y guías de AESA. Las preguntas no son oficiales; confirma los requisitos vigentes en seguridadaerea.gob.es.</p>`;
 }
 
 function topics(){
   const c = C[S.course];
-  return `<h2>Elige un tema</h2><div class="modes">${c.topics.map(t => {
+  return `<h2>Elige una materia</h2><div class="modes">${c.topics.map(t => {
     const qs = pool().filter(q => q.t === t), ok = qs.filter(q => S.stats[q.id]?.last).length;
     return `<button class="mode" data-t="${esc(t)}">${icon('M14 22h16M22 14v16')}<span><b>${esc(t)}</b><small>${ok}/${qs.length} acertadas</small><div class="bar" style="margin-top:6px"><div style="width:${ok/qs.length*100}%"></div></div></span><i>›</i></button>`;
   }).join('')}</div><button class="btn sec" data-go="home">Volver</button>`;
 }
 
+/* ---------- quiz ---------- */
+// failed first, then unseen, then the ones answered right longest ago
+function priority(p){
+  const bad = [], unseen = [], good = [];
+  shuffle(p).forEach(q => { const r = S.stats[q.id]; (!r ? unseen : r.last ? good : bad).push(q); });
+  good.sort((a, b) => (S.stats[a.id].t || 0) - (S.stats[b.id].t || 0));
+  return [...bad, ...unseen, ...good];
+}
 function startQuiz(mode, topic){
   let p = pool();
-  if (mode === 'topic') p = p.filter(q => q.t === topic);
-  if (mode === 'wrong') p = p.filter(q => S.stats[q.id] && !S.stats[q.id].last);
-  p = shuffle(p);
-  if (mode === 'exam') {
-    // reparte las preguntas entre todas las materias, como el examen real
-    const groups = C[S.course].topics.map(t => p.filter(q => q.t === t)), out = [];
-    for (let r = 0; out.length < C[S.course].exam && groups.some(g => g.length); r++)
+  if (mode === 'topic') p = priority(p.filter(q => q.t === topic));
+  else if (mode === 'wrong') p = shuffle(p.filter(q => S.stats[q.id] && !S.stats[q.id].last));
+  else if (mode === 'practice') p = shuffle(priority(p).slice(0, 20));
+  else if (mode === 'exam') {
+    // spreads the questions across every subject, like the real exam
+    const groups = C[S.course].topics.map(t => shuffle(p.filter(q => q.t === t))), out = [];
+    while (out.length < C[S.course].exam && groups.some(g => g.length))
       groups.forEach(g => { if (g.length && out.length < C[S.course].exam) out.push(g.shift()); });
     p = shuffle(out);
   }
-  if (mode === 'practice') p = p.slice(0, 20);
-  quiz = {mode, list: p.map(q => ({...q, order: shuffle([0,1,2,3])})), i: 0, picks: [], answered: false};
+  if (!p.length) return;
+  quiz = {mode, topic, list: p.map(q => ({...q, order: shuffle([0,1,2,3])})), i: 0, picks: [], marks: []};
   if (mode === 'exam') quiz.end = Date.now() + p.length * 60000;
-  view = 'quiz'; render(); window.scrollTo(0,0);
+  view = 'quiz'; note = ''; saveQuiz(); render(); top();
+}
+function record(q, ok){
+  const r = S.stats[q.id] || {};
+  S.stats[q.id] = {last: ok, n: (r.n || 0) + 1, k: (r.k || 0) + (ok ? 1 : 0), t: Date.now()};
+}
+function byTopic(list, picks){
+  const m = {};
+  list.forEach((q, i) => { const x = m[q.t] || (m[q.t] = [0, 0]); x[1]++; if (picks[i] === 0) x[0]++; });
+  return m;
 }
 function finish(){
-  if (quiz.mode === 'exam') { quiz.list.forEach((q, i) => S.stats[q.id] = {last: quiz.picks[i] === 0}); save(); }
-  view = 'result'; render(); window.scrollTo(0,0);
+  if (quiz.mode === 'exam') {
+    quiz.list.forEach((q, i) => record(q, quiz.picks[i] === 0));
+    const ok = quiz.list.filter((q, i) => quiz.picks[i] === 0).length, n = quiz.list.length, pct = Math.round(ok / n * 100);
+    hist().push({d: Date.now(), ok, n, pct, pass: pct >= C[S.course].pass, by: byTopic(quiz.list, quiz.picks)});
+    if (hist().length > 50) hist().shift();
+    save();
+  }
+  view = 'result'; saveQuiz(); render(); top();
 }
+function submit(){
+  const left = quiz.list.filter((q, i) => quiz.picks[i] == null).length;
+  ask(left ? `Te quedan ${left} sin responder. ¿Entregar igualmente?` : '¿Entregar el simulacro?', 'Entregar', finish, 'Seguir');
+}
+const clock = () => { const left = Math.max(0, Math.round((quiz.end - Date.now()) / 1000)); return `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`; };
 setInterval(() => {
-  if (view !== 'quiz' || !quiz?.end) return;
-  const left = Math.max(0, Math.round((quiz.end - Date.now()) / 1000)), t = $('#timer');
-  if (t) { t.textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`; t.style.color = left < 120 ? 'var(--bad)' : ''; }
-  if (!left) { quiz.timeout = true; finish(); }
+  if (!inExam()) return;
+  const left = quiz.end - Date.now(), t = $('#timer');
+  if (t) { t.textContent = clock(); t.style.color = left < 120000 ? 'var(--bad)' : ''; }
+  if (left <= 0) { quiz.timeout = true; modal = null; renderModal(); finish(); }
 }, 1000);
 
 function quizView(){
-  const z = quiz, q = z.list[z.i], exam = z.mode === 'exam', pick = z.picks[z.i];
-  const L = 'ABCD';
+  const z = quiz, q = z.list[z.i], exam = z.mode === 'exam', pick = z.picks[z.i], marked = z.marks[z.i];
+  const L = 'ABCD', last = z.i === z.list.length - 1;
   const opts = q.order.map((oi, k) => {
     let cls = '';
-    if (pick !== undefined && !exam) { if (oi === 0) cls = 'ok'; else if (oi === pick) cls = 'bad'; }
-    if (exam && oi === pick) cls = 'ok';
-    return `<button class="opt ${cls}" data-o="${oi}" ${pick !== undefined && !exam ? 'disabled' : ''}><span>${L[k]}</span><span>${esc(q.o[oi])}</span></button>`;
+    if (pick != null && !exam) { if (oi === 0) cls = 'ok'; else if (oi === pick) cls = 'bad'; }
+    if (exam && oi === pick) cls = 'sel';
+    return `<button class="opt ${cls}" data-o="${oi}" ${pick != null && !exam ? 'disabled' : ''} ${exam ? `aria-pressed="${oi === pick}"` : ''}><span>${L[k]}</span><span>${esc(q.o[oi])}</span></button>`;
   }).join('');
-  const last = z.i === z.list.length - 1;
-  return `<div class="qhead"><span>${exam ? 'Simulacro' : 'Práctica'} · ${z.i+1} de ${z.list.length}${exam ? ' · <b id="timer" style="font-variant-numeric:tabular-nums"></b>' : ''}</span><button class="tag" data-go="home" style="border:0">Salir</button></div>
-  <div class="bar"><div style="width:${(z.i)/z.list.length*100}%"></div></div>
-  <p style="margin-top:14px"><span class="tag">${esc(q.t)}</span></p>
+  const head = `<div class="qhead"><span>${exam ? 'Simulacro' : 'Práctica'} · ${z.i+1} de ${z.list.length}${exam ? ` · <b id="timer" style="font-variant-numeric:tabular-nums">${clock()}</b>` : ''}</span><button class="tag" data-exit style="border:0">Salir</button></div>
+  <div class="bar"><div style="width:${(exam ? z.picks.filter(x => x != null).length : z.i)/z.list.length*100}%"></div></div>
+  <p style="margin-top:14px"><span class="tag">${esc(q.t)}</span>${marked ? ' <span class="tag flag">Marcada</span>' : ''}</p>
   <div class="q">${esc(q.q)}</div>
-  <div class="opts">${opts}</div>
-  ${pick !== undefined && !exam ? `<div class="exp"><b>${pick === 0 ? 'Correcto.' : 'Incorrecto.'}</b> ${esc(q.e)}</div>` : ''}
-  ${pick !== undefined ? `<button class="btn" data-next>${last ? 'Ver resultado' : 'Siguiente'}</button>` : ''}`;
+  <div class="opts">${opts}</div>`;
+  if (exam) return head + `
+  <div class="row3"><button class="btn sec" data-step="-1" ${z.i ? '' : 'disabled'}>Anterior</button><button class="btn sec" data-mark>${marked ? 'Desmarcar' : 'Marcar'}</button><button class="btn" data-step="1">${last ? 'Revisar' : 'Siguiente'}</button></div>
+  <button class="btn sec" data-review>Ver todas y entregar</button>`;
+  return head + `
+  ${pick != null ? `<div class="exp"><b>${pick === 0 ? 'Correcto.' : 'Incorrecto.'}</b> ${esc(q.e)}</div><button class="btn" data-next>${last ? 'Ver resultado' : 'Siguiente'}</button>` : ''}`;
 }
+
+function reviewView(){
+  const z = quiz, done = z.picks.filter(x => x != null).length, flags = z.marks.filter(Boolean).length;
+  return `<div class="qhead"><span>Simulacro · <b id="timer" style="font-variant-numeric:tabular-nums">${clock()}</b></span></div>
+  <h2>Revisa antes de entregar</h2>
+  <p class="mut">${done} de ${z.list.length} respondidas${flags ? ` · ${flags} marcada${flags > 1 ? 's' : ''}` : ''}. Toca un número para ir a esa pregunta.</p>
+  <div class="grid">${z.list.map((q, i) => `<button class="cell ${z.picks[i] != null ? 'done' : ''} ${z.marks[i] ? 'flag' : ''}" data-jump="${i}" aria-label="Pregunta ${i+1}${z.picks[i] != null ? ', respondida' : ', sin responder'}${z.marks[i] ? ', marcada' : ''}">${i+1}</button>`).join('')}</div>
+  <p class="legend"><span class="cell done"></span> respondida <span class="cell"></span> sin responder <span class="cell flag"></span> marcada</p>
+  <button class="btn" data-submit>Entregar</button><button class="btn sec" data-back>Volver a la pregunta</button>`;
+}
+
+const topicRows = m => Object.entries(m).sort((a, b) => a[1][0]/a[1][1] - b[1][0]/b[1][1]).map(([t, [ok, n]]) =>
+  `<div class="trow"><span>${esc(t)}</span><b class="${ok/n >= .75 ? 'pass' : 'fail'}">${ok}/${n}</b><div class="bar"><div style="width:${ok/n*100}%;background:${ok/n >= .75 ? 'var(--ok)' : 'var(--bad)'}"></div></div></div>`).join('');
 
 function result(){
   const z = quiz, ok = z.list.filter((q, i) => z.picks[i] === 0).length, pct = Math.round(ok / z.list.length * 100);
-  const need = C[S.course].pass, passed = pct >= need;
+  const need = C[S.course].pass, passed = pct >= need, exam = z.mode === 'exam';
   const wrong = z.list.map((q, i) => ({q, p: z.picks[i]})).filter(r => r.p !== 0);
-  return `<h2>${z.mode === 'exam' ? (passed ? 'Simulacro aprobado' : 'Simulacro suspendido') : 'Sesión terminada'}</h2>
+  const by = byTopic(z.list, z.picks);
+  return `<h2>${exam ? (passed ? 'Simulacro aprobado' : 'Simulacro suspendido') : 'Sesión terminada'}</h2>
   <div class="big ${passed ? 'pass' : 'fail'}">${pct}%</div>
-  <p>${ok} de ${z.list.length} correctas${z.mode === 'exam' ? ` · necesitas ${need}%` : ''}${z.timeout ? ' · se acabó el tiempo' : ''}</p>
-  ${wrong.length ? `<h3 style="margin-top:20px">Revisa estas</h3>${wrong.map(r => `<div class="rev"><b>${esc(r.q.q)}</b><span class="pass">✓ ${esc(r.q.o[0])}</span><br><span class="mut">${esc(r.q.e)}</span></div>`).join('')}` : '<p class="pass">Sin fallos. Buen vuelo.</p>'}
+  <p>${ok} de ${z.list.length} correctas${exam ? ` · necesitas ${need}%` : ''}${z.timeout ? ' · se acabó el tiempo' : ''}</p>
+  ${Object.keys(by).length > 1 ? `<h3 style="margin-top:20px">Por materia</h3><p class="mut">De peor a mejor. En rojo, por debajo del 75 %.</p>${topicRows(by)}` : ''}
+  ${wrong.length ? `<h3 style="margin-top:20px">Revisa estas</h3>${wrong.map(r => `<div class="rev"><b>${esc(r.q.q)}</b>${r.p == null ? '<span class="fail">Sin responder</span><br>' : `<span class="fail">✗ ${esc(r.q.o[r.p])}</span><br>`}<span class="pass">✓ ${esc(r.q.o[0])}</span><br><span class="mut">${esc(r.q.e)}</span></div>`).join('')}` : '<p class="pass">Sin fallos. Buen vuelo.</p>'}
   <button class="btn" data-again>Repetir</button><button class="btn sec" data-go="home">Inicio</button>`;
 }
 
+/* ---------- theory ---------- */
 function theory(){
   const c = C[S.course];
-  return `<h2>Temario ${esc(c.name)}</h2>
-  <div class="seg" role="group">${Object.keys(C).map(k => `<button data-c="${k}" aria-pressed="${k===S.course}">${esc(C[k].name)}</button>`).join('')}</div>
+  return `<h2>Temario ${esc(c.name)}</h2>${seg()}
   ${c.theory.map((s, i) => `<details ${i===0?'open':''}><summary>${esc(s.h)}</summary><ul>${s.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}`;
 }
 
-function startCards(){ fc = {list: shuffle(pool()), i: 0, flip: false}; view = 'cards'; render(); window.scrollTo(0,0); }
+/* ---------- cards ---------- */
+// cards not yet known come first
+function startCards(){
+  const p = pool(), known = p.filter(q => S.cards[q.id]), rest = p.filter(q => !S.cards[q.id]);
+  fc = {list: [...shuffle(rest), ...shuffle(known)], i: 0, flip: false}; view = 'cards'; render(); top();
+}
 function cards(){
-  const q = fc.list[fc.i];
-  return `<h2>Tarjetas ${esc(C[S.course].name)}</h2>
-  <div class="seg" role="group">${Object.keys(C).map(k => `<button data-c="${k}" aria-pressed="${k===S.course}">${esc(C[k].name)}</button>`).join('')}</div>
-  <p class="mut">${fc.i+1} de ${fc.list.length} · toca la tarjeta para girarla</p>
-  <div class="flash"><button class="fc ${fc.flip?'flip':''}" id="fc"><div class="face front"><small>${esc(q.t)}</small>${esc(q.q)}</div><div class="face back"><b style="color:var(--blu);margin-bottom:10px">${esc(q.o[0])}</b>${esc(q.e)}</div></button></div>
-  <div class="row2"><button class="btn sec" data-fc="-1">Anterior</button><button class="btn" data-fc="1">Siguiente</button></div>`;
+  const q = fc.list[fc.i], known = fc.list.filter(x => S.cards[x.id]).length;
+  return `<h2>Tarjetas ${esc(C[S.course].name)}</h2>${seg()}
+  <p class="mut">${fc.i+1} de ${fc.list.length} · te sabes ${known} · toca la tarjeta para girarla</p>
+  <div class="flash"><button class="fc ${fc.flip?'flip':''}" id="fc"><div class="face front"><small>${esc(q.t)}${S.cards[q.id] ? ' · te la sabes' : ''}</small>${esc(q.q)}</div><div class="face back"><b style="color:var(--blu);margin-bottom:10px">${esc(q.o[0])}</b>${esc(q.e)}</div></button></div>
+  <div class="row2"><button class="btn sec" data-know="0">No me la sé</button><button class="btn" data-know="1">Me la sé</button></div>
+  <button class="link" data-fc="-1" ${fc.i ? '' : 'disabled'}>← Anterior</button>`;
 }
 
+/* ---------- progress ---------- */
+const fmt = d => new Date(d).toLocaleDateString('es-ES', {day:'numeric', month:'short'}) + ' ' + new Date(d).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
+function progress(){
+  const c = C[S.course], h = hist(), r = readiness(), n = count();
+  const avg = h.length ? Math.round(h.slice(-5).reduce((s, x) => s + x.pct, 0) / Math.min(5, h.length)) : null;
+  const mastery = {}; c.topics.forEach(t => { const qs = pool().filter(q => q.t === t); mastery[t] = [qs.filter(q => S.stats[q.id]?.last).length, qs.length]; });
+  return `<h2>Progreso</h2>${seg()}
+  <div class="ready ${r.ready ? 'ok' : ''}"><b>${r.ready ? 'Listo para el examen' : 'Aún no estás listo'}</b><span>${r.ready ? 'Has aprobado los 3 últimos simulacros.' : `Aprueba 3 simulacros seguidos. Llevas ${r.streak} de 3.`}</span></div>
+  <div class="stats">
+    <div class="stat"><b>${h.length}</b><span>Simulacros</span></div>
+    <div class="stat"><b>${avg == null ? '–' : avg + '%'}</b><span>Media últimos 5</span></div>
+    <div class="stat"><b>${n.total ? Math.round(n.seen/n.total*100) : 0}%</b><span>Preguntas vistas</span></div>
+  </div>
+  <h3 style="margin-top:20px">Dominio por materia</h3><p class="mut">Preguntas acertadas la última vez. Toca una materia para practicarla.</p>
+  ${Object.entries(mastery).sort((a, b) => a[1][0]/a[1][1] - b[1][0]/b[1][1]).map(([t, [ok, k]]) => `<button class="trow" data-t="${esc(t)}"><span>${esc(t)}</span><b>${ok}/${k}</b><div class="bar"><div style="width:${ok/k*100}%"></div></div></button>`).join('')}
+  <h3 style="margin-top:20px">Últimos simulacros</h3>
+  ${h.length ? h.slice(-10).reverse().map(x => `<div class="hrow"><span class="mut">${fmt(x.d)}</span><span>${x.ok}/${x.n}</span><b class="${x.pass ? 'pass' : 'fail'}">${x.pct}%</b></div>`).join('') : '<p class="mut">Todavía no has hecho ninguno.</p>'}
+  <h3 style="margin-top:24px">Copia de seguridad</h3>
+  <p class="mut">Guarda tu progreso de todos los cursos para no perderlo si desinstalas la app o cambias de móvil.</p>
+  <div class="row2"><button class="btn sec" data-export>Guardar copia</button><button class="btn sec" data-import>Cargar copia</button></div>
+  <input type="file" id="file" accept=".json,application/json,text/plain" hidden>
+  ${note ? `<p class="exp" role="status">${esc(note)}</p>` : ''}`;
+}
+function doExport(){
+  const txt = JSON.stringify({app:'dronestudy', v:1, ...data()}), name = 'progreso-piloto-drones.json';
+  if (window.Android?.saveFile) { window.Android.saveFile(name, txt); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], {type:'application/json'})); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  note = 'Copia descargada.'; render();
+}
+function doImport(txt){
+  let j; try { j = JSON.parse(txt); } catch(e) {}
+  if (!j || j.app !== 'dronestudy' || typeof j.stats !== 'object') { note = 'Ese archivo no es una copia de esta app.'; render(); return; }
+  ask('Esto reemplaza tu progreso actual por el de la copia. ¿Continuar?', 'Cargar', () => {
+    S = {course: C[j.course] ? j.course : S.course, stats: j.stats || {}, hist: j.hist || {}, cards: j.cards || {}};
+    save(); note = 'Copia cargada.'; render();
+  });
+}
+// called by the Android app after saving the backup file
+window.appSaved = ok => { note = ok ? 'Copia guardada.' : 'No se guardó la copia.'; if (view === 'progress') render(); };
+
+/* ---------- render ---------- */
 function render(){
   const app = $('#app');
-  app.innerHTML = view === 'home' ? home() : view === 'topics' ? topics() : view === 'quiz' ? quizView() : view === 'result' ? result() : view === 'theory' ? theory() : cards();
-  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v === view || (b.dataset.v === 'exam' && quiz?.mode === 'exam')));
-  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.course = b.dataset.c; save(); view === 'cards' ? startCards() : render(); });
-  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => b.dataset.m === 'topic' ? go('topics') : startQuiz(b.dataset.m));
-  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => startQuiz('topic', b.dataset.t));
-  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
-  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+  app.innerHTML = {home, topics, quiz: quizView, review: reviewView, result, theory, cards, progress}[view]();
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v === view || (b.dataset.v === 'exam' && inExam())));
+  const on = (sel, fn) => app.querySelectorAll(sel).forEach(b => b.onclick = () => fn(b));
+  on('[data-c]', b => { S.course = b.dataset.c; save(); view === 'cards' ? startCards() : render(); });
+  on('[data-m]', b => b.dataset.m === 'topic' ? go('topics') : startQuiz(b.dataset.m));
+  on('[data-t]', b => startQuiz('topic', b.dataset.t));
+  on('[data-go]', b => go(b.dataset.go));
+  on('[data-exit]', () => guard(() => go('home')));
+  on('[data-o]', b => {
     const oi = +b.dataset.o, q = quiz.list[quiz.i];
-    if (quiz.mode !== 'exam' && quiz.picks[quiz.i] !== undefined) return;
-    quiz.picks[quiz.i] = oi;
-    if (quiz.mode !== 'exam') { S.stats[q.id] = {last: oi === 0}; save(); }
-    render();
+    if (quiz.mode === 'exam') { quiz.picks[quiz.i] = quiz.picks[quiz.i] === oi ? null : oi; saveQuiz(); render(); return; }
+    if (quiz.picks[quiz.i] != null) return;
+    quiz.picks[quiz.i] = oi; record(q, oi === 0); save(); render();
   });
-  const nx = app.querySelector('[data-next]');
-  if (nx) nx.onclick = () => {
-    if (quiz.i < quiz.list.length - 1) { quiz.i++; render(); window.scrollTo(0,0); return; }
-    finish();
-  };
-  const ag = app.querySelector('[data-again]'); if (ag) ag.onclick = () => startQuiz(quiz.mode, quiz.list[0]?.t);
+  on('[data-next]', () => { if (quiz.i < quiz.list.length - 1) { quiz.i++; render(); top(); } else finish(); });
+  on('[data-step]', b => {
+    const d = +b.dataset.step;
+    if (d > 0 && quiz.i === quiz.list.length - 1) { view = 'review'; render(); top(); return; }
+    quiz.i = Math.max(0, Math.min(quiz.list.length - 1, quiz.i + d)); saveQuiz(); render(); top();
+  });
+  on('[data-mark]', () => { quiz.marks[quiz.i] = !quiz.marks[quiz.i]; saveQuiz(); render(); });
+  on('[data-review]', () => { view = 'review'; render(); top(); });
+  on('[data-jump]', b => { quiz.i = +b.dataset.jump; view = 'quiz'; saveQuiz(); render(); top(); });
+  on('[data-back]', () => { view = 'quiz'; render(); top(); });
+  on('[data-submit]', submit);
+  on('[data-again]', () => startQuiz(quiz.mode, quiz.topic));
   const f = $('#fc'); if (f) f.onclick = () => { fc.flip = !fc.flip; f.classList.toggle('flip', fc.flip); };
-  app.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { fc.i = (fc.i + +b.dataset.fc + fc.list.length) % fc.list.length; fc.flip = false; render(); });
+  on('[data-fc]', b => { fc.i = Math.max(0, fc.i + +b.dataset.fc); fc.flip = false; render(); });
+  on('[data-know]', b => {
+    const q = fc.list[fc.i];
+    if (b.dataset.know === '1') S.cards[q.id] = 1; else delete S.cards[q.id];
+    save(); fc.i = (fc.i + 1) % fc.list.length; fc.flip = false; render();
+  });
+  on('[data-export]', doExport);
+  on('[data-import]', () => $('#file').click());
+  const fi = $('#file'); if (fi) fi.onchange = () => { const file = fi.files[0]; if (file) file.text().then(doImport); };
   diagram();
 }
-const ro = new ResizeObserver(() => diagram()); ro.observe(document.body);
+new ResizeObserver(() => diagram()).observe(document.body);
+
+// resume an exam that was in progress when the app closed
+try {
+  const j = JSON.parse(localStorage.getItem(QKEY) || 'null');
+  if (j && j.quiz && C[j.course]) {
+    S.course = j.course; quiz = j.quiz; view = 'quiz';
+    if (quiz.end <= Date.now()) { quiz.timeout = true; finish(); }
+  }
+} catch(e) {}
 render();
 }
 </script>
