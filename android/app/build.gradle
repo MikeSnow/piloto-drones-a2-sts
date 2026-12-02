@@ -39,9 +39,9 @@ android {
     }
 }
 
-// The web app (index.html + questions.js) lives at the repo root; copy it into the APK assets.
+// The web app (index.html + questions.js + fonts) lives at the repo root; copy it into the APK assets.
 def copyWebApp = tasks.register('copyWebApp', Copy) {
-    from(rootProject.file('..')) { include 'index.html', 'questions.js' }
+    from(rootProject.file('..')) { include 'index.html', 'questions.js', 'fonts/*.woff2' }
     into layout.buildDirectory.dir('generated/webapp')
 }
 android.sourceSets.main.assets.srcDirs += layout.buildDirectory.dir('generated/webapp').get().asFile
