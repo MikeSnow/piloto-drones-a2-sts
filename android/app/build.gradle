@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'es.dronestudy'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'es.dronestudy'
+        minSdk 24
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+        versionName System.getenv('VERSION_NAME') ?: '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// The web app (index.html + questions.js) lives at the repo root; copy it into the APK assets.
+def copyWebApp = tasks.register('copyWebApp', Copy) {
+    from(rootProject.file('..')) { include 'index.html', 'questions.js' }
+    into layout.buildDirectory.dir('generated/webapp')
+}
+android.sourceSets.main.assets.srcDirs += layout.buildDirectory.dir('generated/webapp').get().asFile
+tasks.named('preBuild') { dependsOn copyWebApp }
