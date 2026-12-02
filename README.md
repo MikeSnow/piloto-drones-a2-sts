@@ -1,11 +1,12 @@
-# Piloto Drones: estudio A2 y STS
+# Piloto Drones: estudio A1/A3, A2 y STS
 
 App para preparar los exámenes de piloto de drones de AESA:
 
+- **A1/A3** (formación en línea de la categoría abierta)
 - **A2** (subcategoría A2 de la categoría abierta)
 - **STS** (escenarios estándar STS-01 y STS-02), también en la versión reducida para quien ya tiene el A2
 
-Incluye tests por materia, simulacros con el formato y el tiempo del examen real, temario resumido y tarjetas de repaso. Funciona sin conexión y guarda el progreso en el móvil.
+Incluye tests por materia, simulacros con el formato y el tiempo del examen real, temario resumido, tarjetas de repaso y seguimiento del progreso. Funciona sin conexión, guarda el progreso en el móvil y permite hacer copia de seguridad.
 
 ## Instalar en Android
 
@@ -18,6 +19,6 @@ Las preguntas **no son oficiales**. AESA no publica su banco de preguntas. Está
 
 ## Desarrollo
 
-- La app es `index.html` + `questions.js`. Se puede abrir directamente en el navegador.
+- La app es `index.html` + `questions.js` + `fonts/` (Barlow, licencia OFL). Se puede abrir directamente en el navegador.
 - `android/` envuelve la app en un WebView. El APK se compila y publica solo al subir una etiqueta `vX.Y.Z` (ver `.github/workflows/release.yml`).
 - Commits con [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/), versiones con [SemVer](https://semver.org/lang/es/) y notas en [`CHANGELOG.md`](CHANGELOG.md) según [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
