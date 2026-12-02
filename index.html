@@ -1,0 +1,280 @@
+<title>Estudio Piloto Drones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#a3166f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, study tool
+   IDEA an aeronautical chart: magenta airspace lines, blue control zones, white paper
+   PICTURE the operational volume diagram (flight geography, contingency, ground risk buffer) drawn large
+   COLOUR white paper, ink, chart magenta lead, CTR blue support, green/red for answers
+   TYPE Barlow Condensed + Barlow
+   LAYOUT phone first: title, diagram band, course switch, mode list; quiz card fills screen; bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#141821,#eef0f6);--mut:light-dark(#5b6170,#a3a9b8);--line:light-dark(#dfe2ea,#2a2f3d);--card:light-dark(#f6f7fa,#181c28);--mag:light-dark(#a3166f,#f06bc0);--magbg:light-dark(#fbe9f4,#3a1530);--blu:light-dark(#1d5fbf,#6fa4ff);--blubg:light-dark(#e7f0fd,#16264a);--ok:light-dark(#137a3c,#4fd18a);--okbg:light-dark(#e3f6ea,#123622);--bad:light-dark(#c1272d,#ff7a7f);--badbg:light-dark(#fde8e8,#3e1719)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:18px 28px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,8vw,44px)}
+h2{font-size:28px;margin-bottom:10px}
+h3{font-size:22px}
+p{margin:.4em 0}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--mag);border-radius:12px;overflow:hidden;margin:14px 0}
+.seg button{border:0;background:transparent;padding:12px 8px;font-weight:600;font-size:17px;min-height:48px}
+.seg button[aria-pressed=true]{background:var(--mag);color:var(--bg)}
+.fig{position:relative;height:210px;margin:12px 0 4px;border-radius:14px;background:var(--blubg);overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 13px Barlow,sans-serif;paint-order:stroke;stroke:var(--blubg);stroke-width:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stat{background:var(--card);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:700 28px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mut)}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:64px}
+.mode:hover{border-color:var(--mag)}
+.mode svg{width:44px;height:44px}
+.mode b{display:block;font-size:18px}
+.mode small{color:var(--mut);font-size:14px}
+.mode i{font-style:normal;color:var(--mag);font-size:22px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar>div{height:100%;background:var(--mag)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:14px;color:var(--mut)}
+.tag{display:inline-block;background:var(--blubg);color:var(--blu);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.q{font-size:20px;font-weight:600;line-height:1.35;margin:14px 0}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-size:17px;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.opt span:first-child{font-weight:700;color:var(--mag)}
+.opt:hover:not(:disabled){border-color:var(--mag)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 14px;border-left:4px solid var(--blu);background:var(--blubg);border-radius:0 10px 10px 0}
+.btn{display:block;width:100%;margin-top:16px;border:0;border-radius:12px;background:var(--mag);color:var(--bg);font-weight:700;font-size:18px;padding:14px;min-height:52px}
+.btn.sec{background:transparent;color:var(--mag);border:2px solid var(--mag)}
+.btn:focus-visible,.opt:focus-visible,.mode:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.big{font:700 clamp(64px,20vw,96px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.rev{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.rev b{display:block}
+details{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card)}
+summary{padding:14px;font:700 20px "Barlow Condensed",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--mag)}
+details[open] summary::after{content:"−"}
+details ul{margin:0;padding:0 16px 14px 34px}
+details li{margin:6px 0}
+.flash{perspective:1000px;height:300px;margin:12px 0}
+.fc{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;border:0;background:none;padding:0}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:20px;font-weight:600}
+.front{background:var(--magbg);border:2px solid var(--mag)}
+.back{background:var(--blubg);border:2px solid var(--blu);transform:rotateY(180deg);font-weight:500;font-size:18px}
+.face small{position:absolute;top:14px;left:0;right:0;font-size:13px;color:var(--mut);font-weight:500}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .btn{margin-top:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{border:0;background:none;padding:8px 4px 10px;font-size:13px;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:58px}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=true]{color:var(--mag);font-weight:600}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
+</style>
+
+<main class="wrap" id="app"></main>
+<nav id="nav">
+  <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>Inicio</button>
+  <button data-v="theory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>Temario</button>
+  <button data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 012 2v10"/></svg>Tarjetas</button>
+  <button data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Simulacro</button>
+</nav>
+
+<script src="questions.js"></script>
+<script>
+{
+const C = window.COURSES;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = {course:'a2', stats:{}};
+try { const j = JSON.parse(localStorage.getItem('dronestudy') || 'null'); if (j) S = Object.assign(S, j); } catch(e) {}
+const save = () => { try { localStorage.setItem('dronestudy', JSON.stringify({course:S.course, stats:S.stats})); } catch(e) {} };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+if (!C[S.course]) S.course = 'a2';
+const pool = () => C[S.course].q.map((q, i) => ({...q, id: q.id || S.course + i}));
+let view = 'home', quiz = null, fc = null;
+
+function go(v){ view = v; quiz = v === 'quiz' || v === 'result' ? quiz : null; render(); window.scrollTo(0,0); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  if (b.dataset.v === 'exam') startQuiz('exam'); else if (b.dataset.v === 'cards') startCards(); else go(b.dataset.v);
+});
+
+function diagram(){
+  const s = $('#diag'); if (!s) return;
+  const W = s.clientWidth, H = s.clientHeight, g = H - 34, cx = W / 2;
+  const fw = Math.min(W * .36, 220), cv = 26, gb = Math.min(W * .1, 60);
+  const dy = 60, dx = cx;
+  s.innerHTML = `
+  <rect x="${cx-fw/2-cv-gb}" y="${g}" width="${fw+2*cv+2*gb}" height="12" fill="var(--bad)" opacity=".25"/>
+  <rect x="${cx-fw/2-cv}" y="${g}" width="${fw+2*cv}" height="12" fill="var(--mag)" opacity=".35"/>
+  <rect x="${cx-fw/2}" y="${g}" width="${fw}" height="12" fill="var(--ok)" opacity=".45"/>
+  <line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="${cx-fw/2-cv}" y="22" width="${fw+2*cv}" height="${g-22}" fill="none" stroke="var(--mag)" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="${cx-fw/2}" y="38" width="${fw}" height="${g-38}" fill="var(--ok)" opacity=".12" stroke="var(--ok)" stroke-width="2"/>
+  <line x1="${cx-fw/2-cv-gb}" y1="${g}" x2="${cx-fw/2-cv}" y2="22" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <line x1="${cx+fw/2+cv+gb}" y1="${g}" x2="${cx+fw/2+cv}" y2="22" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <g transform="translate(${dx},${dy})">
+    <rect x="-12" y="-5" width="24" height="10" rx="4" fill="var(--ink)"/>
+    <line x1="-12" y1="0" x2="-26" y2="-8" stroke="var(--ink)" stroke-width="3"/><line x1="12" y1="0" x2="26" y2="-8" stroke="var(--ink)" stroke-width="3"/>
+    <ellipse cx="-26" cy="-10" rx="11" ry="2.5" fill="var(--mag)"><animateTransform attributeName="transform" type="scale" values="1 1;.3 1;1 1" dur=".25s" repeatCount="indefinite" additive="sum"/></ellipse>
+    <ellipse cx="26" cy="-10" rx="11" ry="2.5" fill="var(--mag)"/>
+    <circle cx="0" cy="8" r="3" fill="var(--ok)"/>
+  </g>
+  <text x="${cx}" y="${g-12}" text-anchor="middle" fill="var(--ok)">Geografía de vuelo</text>
+  <text x="${cx-fw/2-cv+6}" y="16" fill="var(--mag)">Volumen de contingencia</text>
+  <text x="${W-8}" y="${H-6}" text-anchor="end" fill="var(--bad)">Zona de amortiguación de riesgo en tierra</text>`;
+}
+
+function count(){
+  const p = pool(); let seen = 0, ok = 0, bad = 0;
+  p.forEach(q => { const r = S.stats[q.id]; if (r) { seen++; if (r.last) ok++; else bad++; } });
+  return {total:p.length, seen, ok, bad};
+}
+
+const icon = d => `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="var(--magbg)"/><path d="${d}" fill="none" stroke="var(--mag)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function home(){
+  const c = C[S.course], n = count();
+  return `<h1>Piloto de drones</h1>
+  <p class="mut">Certificado A2 y escenarios estándar STS-01 / STS-02</p>
+  <div class="seg" role="group">${Object.keys(C).map(k => `<button data-c="${k}" aria-pressed="${k===S.course}">${esc(C[k].name)}</button>`).join('')}</div>
+  <div class="fig"><svg id="diag" aria-label="Volumen operacional: geografía de vuelo, contingencia y zona de amortiguación"></svg></div>
+  <div class="stats">
+    <div class="stat"><b>${n.seen}/${n.total}</b><span>Vistas</span></div>
+    <div class="stat"><b class="pass">${n.ok}</b><span>Acertadas</span></div>
+    <div class="stat"><b class="fail">${n.bad}</b><span>Por repasar</span></div>
+  </div>
+  <div class="bar" style="margin-bottom:16px"><div style="width:${n.total ? n.ok/n.total*100 : 0}%"></div></div>
+  <div class="modes">
+    <button class="mode" data-m="practice">${icon('M13 22l6 6 12-13')}<span><b>Practicar</b><small>Preguntas al azar con explicación</small></span><i>›</i></button>
+    <button class="mode" data-m="topic">${icon('M12 14h20M12 22h20M12 30h14')}<span><b>Por tema</b><small>${c.topics.length} temas del programa</small></span><i>›</i></button>
+    <button class="mode" data-m="wrong" ${n.bad ? '' : 'disabled style="opacity:.5"'}>${icon('M15 15l14 14M29 15L15 29')}<span><b>Repasar falladas</b><small>${n.bad} pendientes</small></span><i>›</i></button>
+    <button class="mode" data-m="exam">${icon('M22 12v10l6 4M22 34a12 12 0 110-24 12 12 0 010 24z')}<span><b>Simulacro de examen</b><small>${c.exam} preguntas en ${c.exam} min, aprobado con ${c.pass}%, como el examen de AESA</small></span><i>›</i></button>
+  </div>
+  <p class="note">Basado en los Reglamentos (UE) 2019/947 y 2019/945, el temario A2 de AESA y la guía AESA FOR-UAS-P01-GU12 (STS). Las preguntas no son oficiales; confirma los requisitos vigentes en seguridadaerea.gob.es.</p>`;
+}
+
+function topics(){
+  const c = C[S.course];
+  return `<h2>Elige un tema</h2><div class="modes">${c.topics.map(t => {
+    const qs = pool().filter(q => q.t === t), ok = qs.filter(q => S.stats[q.id]?.last).length;
+    return `<button class="mode" data-t="${esc(t)}">${icon('M14 22h16M22 14v16')}<span><b>${esc(t)}</b><small>${ok}/${qs.length} acertadas</small><div class="bar" style="margin-top:6px"><div style="width:${ok/qs.length*100}%"></div></div></span><i>›</i></button>`;
+  }).join('')}</div><button class="btn sec" data-go="home">Volver</button>`;
+}
+
+function startQuiz(mode, topic){
+  let p = pool();
+  if (mode === 'topic') p = p.filter(q => q.t === topic);
+  if (mode === 'wrong') p = p.filter(q => S.stats[q.id] && !S.stats[q.id].last);
+  p = shuffle(p);
+  if (mode === 'exam') {
+    // reparte las preguntas entre todas las materias, como el examen real
+    const groups = C[S.course].topics.map(t => p.filter(q => q.t === t)), out = [];
+    for (let r = 0; out.length < C[S.course].exam && groups.some(g => g.length); r++)
+      groups.forEach(g => { if (g.length && out.length < C[S.course].exam) out.push(g.shift()); });
+    p = shuffle(out);
+  }
+  if (mode === 'practice') p = p.slice(0, 20);
+  quiz = {mode, list: p.map(q => ({...q, order: shuffle([0,1,2,3])})), i: 0, picks: [], answered: false};
+  if (mode === 'exam') quiz.end = Date.now() + p.length * 60000;
+  view = 'quiz'; render(); window.scrollTo(0,0);
+}
+function finish(){
+  if (quiz.mode === 'exam') { quiz.list.forEach((q, i) => S.stats[q.id] = {last: quiz.picks[i] === 0}); save(); }
+  view = 'result'; render(); window.scrollTo(0,0);
+}
+setInterval(() => {
+  if (view !== 'quiz' || !quiz?.end) return;
+  const left = Math.max(0, Math.round((quiz.end - Date.now()) / 1000)), t = $('#timer');
+  if (t) { t.textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`; t.style.color = left < 120 ? 'var(--bad)' : ''; }
+  if (!left) { quiz.timeout = true; finish(); }
+}, 1000);
+
+function quizView(){
+  const z = quiz, q = z.list[z.i], exam = z.mode === 'exam', pick = z.picks[z.i];
+  const L = 'ABCD';
+  const opts = q.order.map((oi, k) => {
+    let cls = '';
+    if (pick !== undefined && !exam) { if (oi === 0) cls = 'ok'; else if (oi === pick) cls = 'bad'; }
+    if (exam && oi === pick) cls = 'ok';
+    return `<button class="opt ${cls}" data-o="${oi}" ${pick !== undefined && !exam ? 'disabled' : ''}><span>${L[k]}</span><span>${esc(q.o[oi])}</span></button>`;
+  }).join('');
+  const last = z.i === z.list.length - 1;
+  return `<div class="qhead"><span>${exam ? 'Simulacro' : 'Práctica'} · ${z.i+1} de ${z.list.length}${exam ? ' · <b id="timer" style="font-variant-numeric:tabular-nums"></b>' : ''}</span><button class="tag" data-go="home" style="border:0">Salir</button></div>
+  <div class="bar"><div style="width:${(z.i)/z.list.length*100}%"></div></div>
+  <p style="margin-top:14px"><span class="tag">${esc(q.t)}</span></p>
+  <div class="q">${esc(q.q)}</div>
+  <div class="opts">${opts}</div>
+  ${pick !== undefined && !exam ? `<div class="exp"><b>${pick === 0 ? 'Correcto.' : 'Incorrecto.'}</b> ${esc(q.e)}</div>` : ''}
+  ${pick !== undefined ? `<button class="btn" data-next>${last ? 'Ver resultado' : 'Siguiente'}</button>` : ''}`;
+}
+
+function result(){
+  const z = quiz, ok = z.list.filter((q, i) => z.picks[i] === 0).length, pct = Math.round(ok / z.list.length * 100);
+  const need = C[S.course].pass, passed = pct >= need;
+  const wrong = z.list.map((q, i) => ({q, p: z.picks[i]})).filter(r => r.p !== 0);
+  return `<h2>${z.mode === 'exam' ? (passed ? 'Simulacro aprobado' : 'Simulacro suspendido') : 'Sesión terminada'}</h2>
+  <div class="big ${passed ? 'pass' : 'fail'}">${pct}%</div>
+  <p>${ok} de ${z.list.length} correctas${z.mode === 'exam' ? ` · necesitas ${need}%` : ''}${z.timeout ? ' · se acabó el tiempo' : ''}</p>
+  ${wrong.length ? `<h3 style="margin-top:20px">Revisa estas</h3>${wrong.map(r => `<div class="rev"><b>${esc(r.q.q)}</b><span class="pass">✓ ${esc(r.q.o[0])}</span><br><span class="mut">${esc(r.q.e)}</span></div>`).join('')}` : '<p class="pass">Sin fallos. Buen vuelo.</p>'}
+  <button class="btn" data-again>Repetir</button><button class="btn sec" data-go="home">Inicio</button>`;
+}
+
+function theory(){
+  const c = C[S.course];
+  return `<h2>Temario ${esc(c.name)}</h2>
+  <div class="seg" role="group">${Object.keys(C).map(k => `<button data-c="${k}" aria-pressed="${k===S.course}">${esc(C[k].name)}</button>`).join('')}</div>
+  ${c.theory.map((s, i) => `<details ${i===0?'open':''}><summary>${esc(s.h)}</summary><ul>${s.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}`;
+}
+
+function startCards(){ fc = {list: shuffle(pool()), i: 0, flip: false}; view = 'cards'; render(); window.scrollTo(0,0); }
+function cards(){
+  const q = fc.list[fc.i];
+  return `<h2>Tarjetas ${esc(C[S.course].name)}</h2>
+  <div class="seg" role="group">${Object.keys(C).map(k => `<button data-c="${k}" aria-pressed="${k===S.course}">${esc(C[k].name)}</button>`).join('')}</div>
+  <p class="mut">${fc.i+1} de ${fc.list.length} · toca la tarjeta para girarla</p>
+  <div class="flash"><button class="fc ${fc.flip?'flip':''}" id="fc"><div class="face front"><small>${esc(q.t)}</small>${esc(q.q)}</div><div class="face back"><b style="color:var(--blu);margin-bottom:10px">${esc(q.o[0])}</b>${esc(q.e)}</div></button></div>
+  <div class="row2"><button class="btn sec" data-fc="-1">Anterior</button><button class="btn" data-fc="1">Siguiente</button></div>`;
+}
+
+function render(){
+  const app = $('#app');
+  app.innerHTML = view === 'home' ? home() : view === 'topics' ? topics() : view === 'quiz' ? quizView() : view === 'result' ? result() : view === 'theory' ? theory() : cards();
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v === view || (b.dataset.v === 'exam' && quiz?.mode === 'exam')));
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.course = b.dataset.c; save(); view === 'cards' ? startCards() : render(); });
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => b.dataset.m === 'topic' ? go('topics') : startQuiz(b.dataset.m));
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => startQuiz('topic', b.dataset.t));
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+    const oi = +b.dataset.o, q = quiz.list[quiz.i];
+    if (quiz.mode !== 'exam' && quiz.picks[quiz.i] !== undefined) return;
+    quiz.picks[quiz.i] = oi;
+    if (quiz.mode !== 'exam') { S.stats[q.id] = {last: oi === 0}; save(); }
+    render();
+  });
+  const nx = app.querySelector('[data-next]');
+  if (nx) nx.onclick = () => {
+    if (quiz.i < quiz.list.length - 1) { quiz.i++; render(); window.scrollTo(0,0); return; }
+    finish();
+  };
+  const ag = app.querySelector('[data-again]'); if (ag) ag.onclick = () => startQuiz(quiz.mode, quiz.list[0]?.t);
+  const f = $('#fc'); if (f) f.onclick = () => { fc.flip = !fc.flip; f.classList.toggle('flip', fc.flip); };
+  app.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { fc.i = (fc.i + +b.dataset.fc + fc.list.length) % fc.list.length; fc.flip = false; render(); });
+  diagram();
+}
+const ro = new ResizeObserver(() => diagram()); ro.observe(document.body);
+render();
+}
+</script>
